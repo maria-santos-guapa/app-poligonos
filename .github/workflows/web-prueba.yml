@@ -1,0 +1,33 @@
+# Versión web (PWA para iPhone) en GitHub: corre las pruebas y deja el zip para publicar.
+# Actions → "Web (prueba)" → Run workflow.  NO usa la clave (la versión web no la lleva).
+# Variable opcional (Settings → Secrets and variables → Actions → Variables): API_BASE_WEB, debe ser https.
+# Si no existe, se usa api_base_web de pwa/config.json.
+name: Web (prueba)
+on:
+  workflow_dispatch:
+  push:
+    paths: ["src/**", "pwa/**", "tests/**", "tools/build.py", "version.json", ".github/workflows/web-prueba.yml"]
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      API_BASE_WEB: ${{ vars.API_BASE_WEB }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - name: Revisar que la API web sea https
+        run: |
+          if [ -n "$API_BASE_WEB" ] && [[ "$API_BASE_WEB" != https://* ]]; then
+            echo "::error::La variable API_BASE_WEB debe empezar por https:// (el iPhone bloquea http)"; exit 1; fi
+      - name: Pruebas (con otra zona horaria a propósito)
+        run: TZ=Pacific/Kiritimati node --test tests/*.test.js
+      - name: Build web
+        run: python tools/build.py --web
+      - name: La web no debe llevar clave
+        run: grep -q "'__API_KEY_APK__'" dist-web/index.html
+      - uses: actions/upload-artifact@v4
+        with: { name: web-iphone, path: web/*.zip, retention-days: 30 }

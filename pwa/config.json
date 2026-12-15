@@ -1,0 +1,8 @@
+{
+  "api_base_web": "https://8faw013h91.execute-api.us-east-2.amazonaws.com/api/poligonos",
+  "nombre": "Polígonos Guapa",
+  "nombre_corto": "Polígonos Guapa",
+  "descripcion": "Mapa de polígonos de los bloques de piña con GPS y sin señal",
+  "color": "#173A2E",
+  "fondo": "#E4EBE1"
+}

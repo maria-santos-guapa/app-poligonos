@@ -1,0 +1,15 @@
+# Clave de la API: NUNCA a git
+clave_api.txt
+# Salidas de compilación
+apk/
+dist/
+dist-web/
+web/
+tools/bin/
+android/build/
+android/assets/
+__pycache__/
+*.tmp
+# Llaves de firma propias (si algún día se usan)
+*.jks
+*.keystore

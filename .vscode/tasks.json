@@ -1,0 +1,99 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "App Polígonos",
+      "detail": "Ctrl+Shift+B: ver la app, compilar el APK o la versión web para iPhone",
+      "type": "shell",
+      "command": "python3 tools/build.py ${input:accion}",
+      "windows": {
+        "command": ".\\tools\\apk.cmd ${input:accion}"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "PYTHONUTF8": "1",
+          "PYTHONIOENCODING": "utf-8"
+        }
+      },
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated",
+        "focus": true,
+        "clear": true
+      }
+    },
+    {
+      "label": "Servidor de prueba (solo la API falsa, localhost:8765)",
+      "type": "shell",
+      "command": "python3 tools/servidor_prueba.py",
+      "windows": {
+        "command": "python tools\\servidor_prueba.py"
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "isBackground": true,
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "accion",
+      "type": "pickString",
+      "description": "App Polígonos: ¿qué quieres hacer?",
+      "default": "--ver=real",
+      "options": [
+        {
+          "label": "▶  Ver la app en el navegador con datos REALES (API de la VM)",
+          "value": "--ver=real"
+        },
+        {
+          "label": "▶  Ver la app en el navegador con datos de PRUEBA (sin tocar producción)",
+          "value": "--ver=prueba"
+        },
+        {
+          "label": "📦  APK nuevo para repartir (sube versión de parche: x.y.z → x.y.z+1)",
+          "value": "--subir=parche"
+        },
+        {
+          "label": "📦  APK nuevo con cambios grandes (sube versión menor: x.y → x.y+1)",
+          "value": "--subir=menor"
+        },
+        {
+          "label": "📲  APK nuevo e instalarlo en el celular por USB (sube parche)",
+          "value": "--subir=parche --instalar"
+        },
+        {
+          "label": "🧪  APK con la misma versión (pruebas; no se instala encima de la actual)",
+          "value": "--sin-cambio-de-version"
+        },
+        {
+          "label": "🍏  Web (iPhone): versión instalable PWA → web\\PoligonosGuapa-web-vX.Y.Z.zip (sin clave)",
+          "value": "--web"
+        },
+        {
+          "label": "🍏  Ver la versión web en el navegador con datos de PRUEBA (clave: prueba)",
+          "value": "--ver=web"
+        },
+        {
+          "label": "✅  Correr las pruebas (necesita Node.js)",
+          "value": "--pruebas"
+        },
+        {
+          "label": "🌐  Solo el HTML web (dist/web, sin clave)",
+          "value": "--solo-web"
+        }
+      ]
+    }
+  ]
+}

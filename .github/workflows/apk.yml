@@ -1,0 +1,30 @@
+# Compila el APK en GitHub (sin Java en el PC). Actions → "APK" → Run workflow.
+# Requiere el secret MOVIL_API_KEY:  gh secret set MOVIL_API_KEY   (pégala en la terminal, no en el chat)
+name: APK
+on:
+  workflow_dispatch:
+    inputs:
+      subir:
+        description: "Subir versión (no sube el cambio de version.json al repo)"
+        type: choice
+        options: [ninguna, parche, menor, mayor]
+        default: ninguna
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/cache@v4
+        with: { path: tools/bin, key: herramientas-apktool-2.10.0-signer-1.3.0 }
+      - name: Compilar
+        env:
+          MOVIL_API_KEY: ${{ secrets.MOVIL_API_KEY }}
+        run: |
+          if [ "${{ inputs.subir }}" = "ninguna" ]; then python tools/build.py; else python tools/build.py --subir ${{ inputs.subir }}; fi
+      - uses: actions/upload-artifact@v4
+        with: { name: apk, path: apk/*.apk, retention-days: 30 }

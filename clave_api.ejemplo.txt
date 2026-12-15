@@ -1,0 +1,2 @@
+Copia este archivo como clave_api.txt (en la misma carpeta) y deja SOLO la clave en una línea.
+clave_api.txt está en .gitignore: nunca se sube a GitHub.
